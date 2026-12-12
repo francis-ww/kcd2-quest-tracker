@@ -1,0 +1,222 @@
+{
+  "app": "kcd2-quest-tracker",
+  "schemaVersion": 1,
+  "mode": "single",
+  "exportedAt": "2026-12-12T16:10:18.620Z",
+  "slots": [
+    {
+      "id": "save-mxg58yhj-ij88it",
+      "name": "一周目 · 波西米亚启程",
+      "difficulty": "normal",
+      "createdAt": "2026-12-09T13:08:22.039Z",
+      "updatedAt": "2026-12-12T15:41:09.721Z",
+      "progress": {
+        "inara-10": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:30.797Z"
+        },
+        "inara-11": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:31.326Z"
+        },
+        "inara-12": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:31.806Z"
+        },
+        "inara-13": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:33.198Z"
+        },
+        "inara-14": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:34.023Z"
+        },
+        "inara-15": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:34.726Z"
+        },
+        "inara-41": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:46.516Z"
+        },
+        "inara-42": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:47.003Z"
+        },
+        "inara-43": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:47.868Z"
+        },
+        "inara-47": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:50.902Z"
+        },
+        "inara-48": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:51.479Z"
+        },
+        "inara-137": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:08:56.104Z"
+        },
+        "inara-49": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:15:33.161Z"
+        },
+        "inara-55": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:15:37.332Z"
+        },
+        "inara-1": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T13:15:55.931Z"
+        },
+        "inara-44": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T14:51:28.344Z"
+        },
+        "inara-83": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T14:51:44.177Z"
+        },
+        "inara-45": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-09T15:46:18.170Z"
+        },
+        "inara-46": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-10T14:51:00.280Z"
+        },
+        "inara-2": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-10T15:34:38.935Z"
+        },
+        "inara-82": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T02:53:41.120Z"
+        },
+        "inara-87": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T03:48:24.511Z"
+        },
+        "inara-51": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T06:37:14.123Z"
+        },
+        "inara-52": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T10:01:30.018Z"
+        },
+        "inara-53": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T10:01:30.487Z"
+        },
+        "inara-84": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T13:20:46.435Z"
+        },
+        "inara-88": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T13:49:05.239Z"
+        },
+        "inara-269": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T14:22:05.929Z"
+        },
+        "inara-85": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T15:29:46.787Z"
+        },
+        "inara-54": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T15:52:50.050Z"
+        },
+        "inara-3": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-11T16:18:58.063Z"
+        },
+        "inara-4": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T11:48:44.124Z"
+        },
+        "inara-50": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T12:29:03.326Z"
+        },
+        "inara-92": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T12:51:35.424Z"
+        },
+        "inara-89": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T13:03:45.837Z"
+        },
+        "inara-86": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T13:57:54.054Z"
+        },
+        "inara-211": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T14:04:57.228Z"
+        },
+        "inara-212": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T14:04:57.748Z"
+        },
+        "inara-90": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T14:35:29.369Z"
+        },
+        "inara-93": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T15:06:01.213Z"
+        },
+        "inara-91": {
+          "status": "completed",
+          "note": "",
+          "updatedAt": "2026-12-12T15:41:09.718Z"
+        }
+      }
+    }
+  ]
+}
