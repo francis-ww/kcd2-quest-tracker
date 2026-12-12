@@ -1,0 +1,15 @@
+services:
+  kcd2-tracker:
+    build: .
+    container_name: kcd2-quest-tracker
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - DATA_DIR=/app/data
+      # 可选：填写自定义同步口令以防止公开网络下被他人误改；留空则免口令直接同步
+      - SYNC_PASSCODE=${SYNC_PASSCODE:-}
+    volumes:
+      # 持久化保存云端进度（首次启动会自动导入内置的 31 条初始进度）
+      - ./data:/app/data
+    restart: unless-stopped

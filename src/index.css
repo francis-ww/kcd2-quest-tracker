@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   CODEX BOHEMIAE — Kingdom Come: Deliverance II Manuscript Design System
+   Distilled from authentic in-game KCD Codex & Quest Log UI:
+   - Parchment Mode: Aged Bohemian vellum, Gothic oak-bronze framing,
+     Prussian-slate manuscript header bands, rubric crimson, gold-leaf hover.
+   - Obsidian Mode: Charred oak & dark slate codex binding, tarnished brass
+     double rules, smoked vellum ink, vermilion wax seal & burnished gold.
+   ============================================================================ */
+
+:root,
+[data-theme="parchment"] {
+  /* Aged vellum & book binding surfaces */
+  --bg-desk: #cbbd9e;
+  --bg-canvas: #e6dcc6;
+  --bg-page: #ede4d1;
+  --bg-page-alt: #e3d7be;
+  --bg-tab-inactive: #c9bca1;
+  --bg-tab-hover: #d8ccb3;
+  --bg-well: #dcd0b6;
+  --bg-elevated: #f3ecdc;
+
+  /* Authentic Gothic frame & top bar (from KCD wood/brass arch strip) */
+  --frame-wood: #2d261b;
+  --frame-wood-deep: #1e1912;
+  --frame-brass: #a2884f;
+  --frame-brass-bright: #cfa956;
+  --frame-text: #efe5cf;
+  --frame-text-muted: #c2b291;
+
+  /* Iconic Prussian / Indigo-Slate manuscript ribbon bands (from KCD Quest Log) */
+  --ribbon-bg: #314b5c;
+  --ribbon-bg-soft: rgba(49, 75, 92, 0.14);
+  --ribbon-bg-hover: rgba(49, 75, 92, 0.22);
+  --ribbon-border: #253a48;
+  --ribbon-ink: #e5c678;
+
+  /* Double-rule & manuscript hairline borders */
+  --border-outer: #8f7c59;
+  --border-inner: rgba(122, 102, 68, 0.42);
+  --border-subtle: rgba(112, 93, 62, 0.34);
+  --border-strong: #6d5a3b;
+  --flourish-color: #8c7243;
+
+  /* Iron-gall inks (never pure #000) */
+  --ink-primary: #261d15;
+  --ink-secondary: #514232;
+  --ink-muted: #766551;
+  --ink-inverse: #f4ecda;
+
+  /* Restrained KCD heraldic accents */
+  --accent-crimson: #8b1e1a;
+  --accent-crimson-soft: rgba(139, 30, 26, 0.1);
+  --accent-crimson-border: rgba(139, 30, 26, 0.45);
+
+  --accent-gold: #9a6e1c;
+  --accent-gold-bright: #c59531;
+  --accent-gold-soft: rgba(197, 149, 49, 0.18);
+
+  --accent-indigo: #2e4c60;
+  --accent-indigo-soft: rgba(46, 76, 96, 0.12);
+
+  --accent-forest: #325b34;
+  --accent-forest-soft: rgba(50, 91, 52, 0.13);
+
+  /* Gold-leaf row highlight (iconic KCD selected/hovered row ribbon) */
+  --gold-leaf-hover: linear-gradient(
+    90deg,
+    rgba(218, 178, 76, 0.28) 0%,
+    rgba(235, 204, 114, 0.22) 55%,
+    rgba(218, 178, 76, 0.04) 100%
+  );
+  --gold-leaf-active: linear-gradient(
+    90deg,
+    rgba(214, 171, 66, 0.48) 0%,
+    rgba(236, 205, 118, 0.36) 60%,
+    rgba(214, 171, 66, 0.08) 100%
+  );
+
+  /* Wax-seal PONR warning surface */
+  --ponr-bg: rgba(139, 30, 26, 0.085);
+  --ponr-border: #8b1e1a;
+  --ponr-ink: #6d1613;
+
+  /* Subtle tactile page shadows & inset vignette */
+  --vignette-edge: rgba(74, 55, 30, 0.22);
+  --page-shadow: inset 0 0 24px rgba(105, 83, 48, 0.14),
+    0 1px 0 rgba(255, 250, 236, 0.65);
+  --modal-shadow: 0 18px 46px rgba(24, 17, 9, 0.42),
+    0 2px 6px rgba(24, 17, 9, 0.24);
+  --grain-opacity: 0.055;
+  color-scheme: light;
+}
+
+[data-theme="obsidian"] {
+  /* Charred oak & dark slate manuscript desk */
+  --bg-desk: #0e0c0a;
+  --bg-canvas: #171411;
+  --bg-page: #1e1a16;
+  --bg-page-alt: #25201b;
+  --bg-tab-inactive: #15120f;
+  --bg-tab-hover: #241f19;
+  --bg-well: #13100d;
+  --bg-elevated: #27221c;
+
+  /* Darkened Gothic iron & tarnished brass header frame */
+  --frame-wood: #120f0c;
+  --frame-wood-deep: #0b0907;
+  --frame-brass: #8b713f;
+  --frame-brass-bright: #d4aa52;
+  --frame-text: #efe5cf;
+  --frame-text-muted: #a99a80;
+
+  /* Deep smoked Prussian-slate ribbon bands */
+  --ribbon-bg: #1e313f;
+  --ribbon-bg-soft: rgba(45, 74, 94, 0.28);
+  --ribbon-bg-hover: rgba(54, 88, 112, 0.36);
+  --ribbon-border: #324e62;
+  --ribbon-ink: #e2be6c;
+
+  /* Tarnished bronze double rules */
+  --border-outer: #5e4e35;
+  --border-inner: rgba(154, 128, 82, 0.28);
+  --border-subtle: rgba(138, 115, 76, 0.26);
+  --border-strong: #876f46;
+  --flourish-color: #a98c53;
+
+  /* Warm smoked-vellum inks */
+  --ink-primary: #ebe2ce;
+  --ink-secondary: #bfb299;
+  --ink-muted: #8f826c;
+  --ink-inverse: #171411;
+
+  /* Restrained dark heraldic accents */
+  --accent-crimson: #cf4e41;
+  --accent-crimson-soft: rgba(207, 78, 65, 0.15);
+  --accent-crimson-border: rgba(207, 78, 65, 0.5);
+
+  --accent-gold: #d6a74b;
+  --accent-gold-bright: #e4bc68;
+  --accent-gold-soft: rgba(214, 167, 75, 0.16);
+
+  --accent-indigo: #7ea3bd;
+  --accent-indigo-soft: rgba(126, 163, 189, 0.14);
+
+  --accent-forest: #64a367;
+  --accent-forest-soft: rgba(100, 163, 103, 0.16);
+
+  /* Burnished gold-leaf wash on dark slate */
+  --gold-leaf-hover: linear-gradient(
+    90deg,
+    rgba(214, 167, 75, 0.17) 0%,
+    rgba(214, 167, 75, 0.09) 55%,
+    rgba(214, 167, 75, 0.01) 100%
+  );
+  --gold-leaf-active: linear-gradient(
+    90deg,
+    rgba(214, 167, 75, 0.26) 0%,
+    rgba(214, 167, 75, 0.14) 60%,
+    rgba(214, 167, 75, 0.03) 100%
+  );
+
+  /* Wax-seal PONR warning surface */
+  --ponr-bg: rgba(181, 56, 44, 0.15);
+  --ponr-border: #c94b3e;
+  --ponr-ink: #f2b4ab;
+
+  /* Deep charred-wood vignette */
+  --vignette-edge: rgba(0, 0, 0, 0.52);
+  --page-shadow: inset 0 0 28px rgba(0, 0, 0, 0.34),
+    0 1px 0 rgba(255, 232, 188, 0.05);
+  --modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.72),
+    0 4px 12px rgba(0, 0, 0, 0.5);
+  --grain-opacity: 0.04;
+  color-scheme: dark;
+}
+
+/* ============================================================================
+   Base Canvas, Organic Paper/Stone Grain & Soft Edge Vignette
+   ============================================================================ */
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(
+    ellipse 120% 90% at 50% 15%,
+    transparent 52%,
+    var(--vignette-edge) 100%
+  );
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  transition: background-color 220ms ease, color 220ms ease;
+  position: relative;
+}
+
+/* Tactile parchment fiber / dark slate mineral grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0.25'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)' opacity='1'/%3E%3C/svg%3E");
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+   Manuscript Typography
+   ============================================================================ */
+
+.font-display {
+  font-family: "Cinzel", "Noto Serif SC", Georgia, serif;
+  letter-spacing: 0.06em;
+}
+
+.font-manuscript {
+  font-family: "EB Garamond", "Noto Serif SC", Georgia, serif;
+}
+
+.font-serif-cn {
+  font-family: "Noto Serif SC", "EB Garamond", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Authentic Manuscript Folio Panels (Sharp 2px corners + Double Hairline Rules)
+   ============================================================================ */
+
+.codex-folio {
+  position: relative;
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-outer);
+  border-radius: 2px;
+  box-shadow: var(--page-shadow);
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+/* Inset fine inner frame line */
+.codex-folio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--border-inner);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.codex-folio-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Simpler secondary manuscript inset box (no double nesting) */
+.codex-inset {
+  background-color: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+}
+
+/* Prussian-Slate Manuscript Band (Authentic KCD Quest Log header/footer strip) */
+.codex-ribbon {
+  background-color: var(--ribbon-bg);
+  background-image: linear-gradient(
+    90deg,
+    rgba(16, 26, 34, 0.28) 0%,
+    rgba(255, 255, 255, 0.04) 22%,
+    rgba(255, 255, 255, 0.04) 78%,
+    rgba(16, 26, 34, 0.28) 100%
+  );
+  border-top: 1px solid var(--ribbon-border);
+  border-bottom: 1px solid var(--ribbon-border);
+  color: var(--ribbon-ink);
+}
+
+/* Gothic Header Binding Bar */
+.codex-binding-header {
+  background-color: var(--frame-wood);
+  background-image: linear-gradient(
+    180deg,
+    var(--frame-wood) 0%,
+    var(--frame-wood-deep) 100%
+  );
+  border-bottom: 2px solid var(--frame-brass);
+  box-shadow: 0 2px 10px rgba(10, 7, 4, 0.34);
+  color: var(--frame-text);
+}
+
+/* Physical Cut-Parchment Bookmark Tab (from KCD All / Main / Side / Done tabs) */
+.codex-bookmark-tab {
+  position: relative;
+  border: 1px solid var(--border-outer);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  background-color: var(--bg-tab-inactive);
+  color: var(--ink-secondary);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.codex-bookmark-tab:hover {
+  background-color: var(--bg-tab-hover);
+  color: var(--ink-primary);
+}
+
+.codex-bookmark-tab[data-active="true"] {
+  background-color: var(--bg-page);
+  color: var(--accent-crimson);
+  border-color: var(--border-outer);
+  box-shadow: inset 0 2px 0 var(--accent-gold-bright);
+  z-index: 2;
+}
+
+/* Inputs & Selects styled as parchment ink wells */
+.codex-input {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-outer);
+  border-radius: 2px;
+  color: var(--ink-primary);
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+}
+
+.codex-input:hover {
+  border-color: var(--border-strong);
+}
+
+.codex-input:focus {
+  outline: none;
+  border-color: var(--accent-gold-bright);
+  box-shadow: 0 0 0 2px var(--accent-gold-soft);
+}
+
+.codex-input::placeholder {
+  color: var(--ink-muted);
+}
+
+/* Quest Row Manuscript Hover & Quill Strike */
+.codex-quest-row {
+  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 150ms ease;
+}
+
+.codex-quest-row:last-child {
+  border-bottom: none;
+}
+
+.codex-quest-row:hover {
+  background: var(--gold-leaf-hover);
+}
+
+.codex-quest-row[data-status="in_progress"] {
+  background: var(--gold-leaf-active);
+}
+
+/* Quill-pen ink strikethrough for completed quests */
+.codex-quill-strike {
+  position: relative;
+  text-decoration: line-through;
+  text-decoration-color: var(--accent-crimson);
+  text-decoration-thickness: 1.5px;
+  opacity: 0.72;
+}
+
+/* Subtle Scrollbar harmonized to parchment / dark iron */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-well);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-outer);
+  border-radius: 1px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* Crisp gentle entry motion */
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-reveal {
+  animation: pageReveal 160ms ease-out;
+}
+
+/* Accessible focus outlines in antique gold */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-gold-bright);
+  outline-offset: 2px;
+}
