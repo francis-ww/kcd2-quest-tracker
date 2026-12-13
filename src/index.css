@@ -425,3 +425,52 @@ textarea:focus-visible {
   outline: 2px solid var(--accent-gold-bright);
   outline-offset: 2px;
 }
+
+/* ============================================================================
+   Chronicle PDF Print Rules (Vector A4 Report for Desktop & iOS Safari)
+   ============================================================================ */
+
+.codex-print-root {
+  display: none;
+}
+
+.report-avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.report-section-head {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #241b13 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  .codex-screen-root {
+    display: none !important;
+  }
+
+  .codex-print-root {
+    display: block !important;
+    width: 100% !important;
+  }
+}

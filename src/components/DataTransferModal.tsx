@@ -5,6 +5,7 @@ import {
   ClipboardCopy,
   Download,
   FileJson,
+  FileText,
   Upload,
   X,
 } from 'lucide-react'
@@ -29,6 +30,7 @@ interface DataTransferModalProps {
     preview: ParsedImportPreview,
     strategy: ImportStrategy,
   ) => void
+  onOpenReportModal?: () => void
 }
 
 export function DataTransferModal({
@@ -41,6 +43,7 @@ export function DataTransferModal({
   onExportAll,
   onCopyJson,
   onApplyImport,
+  onOpenReportModal,
 }: DataTransferModalProps) {
   const [tab, setTab] = useState<'export' | 'import'>('export')
   const [rawInput, setRawInput] = useState('')
@@ -198,6 +201,48 @@ export function DataTransferModal({
           <div className="max-h-[68vh] overflow-y-auto p-5">
             {tab === 'export' ? (
               <div className="space-y-4">
+                {onOpenReportModal && (
+                  <div
+                    className="flex flex-wrap items-center justify-between gap-3 border p-3.5"
+                    style={{
+                      borderRadius: '2px',
+                      background: 'var(--gold-leaf-active)',
+                      borderColor: 'var(--accent-gold-bright)',
+                    }}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div
+                        className="font-serif-cn text-sm font-bold"
+                        style={{ color: 'var(--accent-crimson)' }}
+                      >
+                        导出图文并茂的 PDF 进度报告
+                      </div>
+                      <p
+                        className="mt-0.5 text-xs"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        包含完成率圆环、区域/DLC 进度表、已完成任务清单与个人备注，适合存档留念或打印。
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose()
+                        onOpenReportModal()
+                      }}
+                      className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 border px-3 py-1.5 font-serif-cn text-xs font-semibold text-white cursor-pointer hover:opacity-90"
+                      style={{
+                        borderRadius: '2px',
+                        backgroundColor: 'var(--accent-crimson)',
+                        borderColor: 'var(--accent-crimson)',
+                      }}
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      <span>预览并导出 PDF</span>
+                    </button>
+                  </div>
+                )}
+
                 <div
                   className="border p-4 space-y-3"
                   style={{

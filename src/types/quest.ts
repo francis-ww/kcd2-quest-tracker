@@ -114,3 +114,20 @@ export interface ParsedImportPreview {
   unknownQuestIds: number
   exportedAt?: string
 }
+
+export type ReportPaperStyle = 'parchment' | 'clean'
+export type ReportRegionScope = 'ALL' | 'Trosky' | 'Kuttenberg'
+export type ReportGroupBy = 'category' | 'region'
+
+export interface ReportOptions {
+  paperStyle: ReportPaperStyle
+  regionScope: ReportRegionScope
+  groupBy: ReportGroupBy
+  includeOverview: boolean
+  includeCompleted: boolean
+  includeInProgress: boolean
+  includeSkipped: boolean
+  includeTodo: boolean
+  includeNotes: boolean
+  includeSlotComparison: boolean
+}

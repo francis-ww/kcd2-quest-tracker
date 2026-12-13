@@ -6,6 +6,7 @@ import {
   ChevronDown,
   CloudCheck,
   CloudOff,
+  FileText,
   Flame,
   FolderCog,
   KeyRound,
@@ -28,6 +29,7 @@ interface HeaderProps {
   onOpenSlotManager: () => void
   onOpenDataTransfer: () => void
   onOpenSyncModal: () => void
+  onOpenReportModal: () => void
 }
 
 function getSlotCompletedCount(slot: PlaythroughSlot): number {
@@ -47,6 +49,7 @@ export function Header({
   onOpenSlotManager,
   onOpenDataTransfer,
   onOpenSyncModal,
+  onOpenReportModal,
 }: HeaderProps) {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -355,6 +358,27 @@ export function Header({
             )}
           </div>
 
+          {/* PDF Chronicle Report Button */}
+          <button
+            id="open-report-modal-btn"
+            type="button"
+            onClick={onOpenReportModal}
+            className="flex min-h-[38px] items-center gap-1.5 border px-3 py-1.5 text-xs font-serif-cn font-medium transition-colors cursor-pointer hover:opacity-90"
+            style={{
+              borderRadius: '2px',
+              backgroundColor: 'rgba(15, 11, 8, 0.45)',
+              borderColor: 'var(--frame-brass)',
+              color: 'var(--frame-text)',
+            }}
+            title="预览并导出 PDF / 离线排版进度报告"
+          >
+            <FileText
+              className="h-3.5 w-3.5"
+              style={{ color: 'var(--frame-brass-bright)' }}
+            />
+            <span className="hidden lg:inline">导出报告</span>
+          </button>
+
           {/* Data Backup / Import-Export Button */}
           <button
             id="open-data-transfer-btn"
@@ -373,7 +397,7 @@ export function Header({
               className="h-3.5 w-3.5"
               style={{ color: 'var(--frame-brass-bright)' }}
             />
-            <span className="hidden lg:inline">导入 / 导出</span>
+            <span className="hidden xl:inline">导入 / 导出</span>
           </button>
 
           {/* Dual Theme Switcher */}
